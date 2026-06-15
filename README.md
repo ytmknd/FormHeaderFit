@@ -28,11 +28,7 @@ No development server is required for local use. You can open `index.html` direc
 
 This project is a static web app made with HTML, CSS, and JavaScript. It can be hosted directly on GitHub Pages.
 
-Once published, the app will be available at a URL like:
-
-```text
-https://<github-username>.github.io/<repository-name>/
-```
+https://ytmknd.github.io/FormHeaderFit/
 
 On GitHub Pages, you can try:
 
