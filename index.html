@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Google Form Header Fit</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" data-i18n-aria="previewAreaLabel" aria-label="Header image preview">
+        <div class="topbar">
+          <div>
+            <h1 data-i18n="appTitle">Google Form Header Fit</h1>
+            <p id="imageInfo" data-i18n="loadingImage">Loading image...</p>
+          </div>
+          <div class="actions">
+            <label class="file-button">
+              <input id="imageInput" type="file" accept="image/*">
+              <span data-i18n="chooseImage">Choose image</span>
+            </label>
+            <button id="downloadPng" type="button" data-i18n="savePng">Save PNG</button>
+            <button id="downloadJpeg" type="button" data-i18n="saveJpeg">Save JPEG</button>
+          </div>
+        </div>
+
+        <div class="preview-wrap">
+          <div class="canvas-frame">
+            <canvas id="previewCanvas" width="1600" height="400" data-i18n-aria="canvasLabel" aria-label="Adjusted header preview"></canvas>
+          </div>
+          <div class="drag-hint" data-i18n="dragHint">Drag on the preview to adjust the visible position.</div>
+        </div>
+      </section>
+
+      <aside class="controls" data-i18n-aria="controlsLabel" aria-label="Adjustment panel">
+        <section class="control-section">
+          <h2 data-i18n="outputSize">Output size</h2>
+          <div class="field-grid">
+            <label>
+              <span data-i18n="width">Width</span>
+              <input id="targetWidth" type="number" min="100" max="6000" step="10" value="1600">
+            </label>
+            <label>
+              <span data-i18n="height">Height</span>
+              <input id="targetHeight" type="number" min="50" max="3000" step="10" value="400">
+            </label>
+          </div>
+          <button id="googlePreset" class="secondary" type="button" data-i18n="googlePreset">Google Forms preset 1600 x 400</button>
+        </section>
+
+        <section class="control-section">
+          <h2 data-i18n="fitMode">Fit mode</h2>
+          <div class="segmented" role="group" data-i18n-aria="fitMode">
+            <button class="mode active" type="button" data-mode="cover" data-i18n="modeCover">Crop</button>
+            <button class="mode" type="button" data-mode="contain" data-i18n="modeContain">Fit</button>
+            <button class="mode" type="button" data-mode="stretch" data-i18n="modeStretch">Stretch</button>
+            <button class="mode" type="button" data-mode="manual" data-i18n="modeManual">Manual</button>
+          </div>
+        </section>
+
+        <section class="control-section">
+          <h2 data-i18n="manualAdjustments">Manual adjustments</h2>
+          <label class="range-row">
+            <span data-i18n="zoom">Zoom</span>
+            <input id="zoom" type="range" min="10" max="300" value="100">
+            <output id="zoomValue">100%</output>
+          </label>
+          <label class="range-row">
+            <span data-i18n="scaleX">Scale X</span>
+            <input id="scaleX" type="range" min="25" max="250" value="100">
+            <output id="scaleXValue">100%</output>
+          </label>
+          <label class="range-row">
+            <span data-i18n="scaleY">Scale Y</span>
+            <input id="scaleY" type="range" min="25" max="250" value="100">
+            <output id="scaleYValue">100%</output>
+          </label>
+          <label class="range-row">
+            <span data-i18n="offsetX">Left/right</span>
+            <input id="offsetX" type="range" min="-100" max="100" value="0">
+            <output id="offsetXValue">0</output>
+          </label>
+          <label class="range-row">
+            <span data-i18n="offsetY">Up/down</span>
+            <input id="offsetY" type="range" min="-100" max="100" value="0">
+            <output id="offsetYValue">0</output>
+          </label>
+          <button id="resetAdjustments" class="secondary" type="button" data-i18n="resetAdjustments">Reset adjustments</button>
+        </section>
+
+        <section class="control-section">
+          <h2 data-i18n="padding">Padding</h2>
+          <label class="color-row">
+            <span data-i18n="backgroundColor">Background</span>
+            <input id="backgroundColor" type="color" value="#ffffff">
+          </label>
+          <p class="note" data-i18n="backgroundNote">This color is used when padding appears in Fit mode.</p>
+        </section>
+      </aside>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
